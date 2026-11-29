@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#765785">
+<title>Little Life Studio | Personal planner</title>
+<style>
+:root{--ink:#34253b;--muted:#806e86;--violet:#78538a;--rose:#b66b83;--border:#e8deea;--paper:#fff;--bg:#faf6fb;--gold:#d8ae73;--green:#387a65}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 92% 0,#efdef3,transparent 30%),linear-gradient(125deg,#fffcff,#f8f1f8);color:var(--ink);font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #bca4cc;outline-offset:2px}
+.shell{max-width:1210px;margin:auto;padding:24px 22px 70px}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:20px}.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}.brand-icon{width:44px;height:44px;display:grid;place-items:center;background:var(--violet);color:white;border-radius:15px;font-size:23px}.brand strong{font:normal 25px/1 Georgia,serif;letter-spacing:-.035em}.eyebrow{font-size:10px;color:var(--muted);letter-spacing:.16em;font-weight:800;text-transform:uppercase}.actions{display:flex;gap:7px;flex-wrap:wrap}.btn{border:1px solid var(--border);border-radius:10px;padding:9px 12px;background:white;color:var(--ink);font-size:12px;font-weight:750}.btn:hover{background:#f4ecf6}.btn.primary{background:var(--violet);color:white;border-color:var(--violet)}.btn.small{padding:6px 9px}.btn.danger{color:#a74362}.btn:disabled{opacity:.5;cursor:not-allowed}
+.hero{display:grid;grid-template-columns:1.7fr 1fr;gap:15px;margin-bottom:15px}.welcome{border-radius:20px;min-height:199px;padding:26px;background:linear-gradient(120deg,#53345f,#795488 68%,#96708d);color:white;position:relative;overflow:hidden}.welcome:after{content:"✦";position:absolute;right:25px;top:-70px;font-size:220px;color:#ffffff0d;pointer-events:none}.welcome h1{font:normal clamp(32px,4.5vw,49px)/1.08 Georgia,serif;letter-spacing:-.035em;margin:10px 0 13px}.welcome p{color:#eee1ef;margin:0;max-width:510px}.sleep{padding:22px;background:white;border:1px solid var(--border);border-radius:20px}.sleep h2{font:normal 22px Georgia,serif;margin:8px 0 16px}.times{display:grid;grid-template-columns:1fr 1fr;gap:10px}.times label{display:block;font-size:11px;font-weight:750;color:var(--muted);margin-bottom:4px}.times input{width:100%;padding:10px 7px;border:1px solid var(--border);border-radius:9px;background:#fdfafd}.smallnote{font-size:12px;color:var(--muted);margin:10px 0 0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}.stat{background:#fff;border:1px solid var(--border);border-radius:13px;padding:12px 15px}.stat .value{font:normal 31px Georgia,serif;display:block;margin-top:3px}.stat .caption{font-size:12px;color:var(--muted)}
+.layout{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(280px,1fr);gap:18px}.panel{background:white;border:1px solid var(--border);border-radius:18px;padding:18px;margin-bottom:18px;min-width:0;box-shadow:0 10px 32px #3d244209}.head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:13px}.head h2{font:normal 24px Georgia,serif;margin:0}.hint{font-size:12px;color:var(--muted);margin:3px 0 0}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}.day{border:1px solid #ebe4ee;border-radius:12px;min-height:105px;background:#fbf8fc;padding:8px 5px;text-align:center;color:var(--ink)}.day:hover{background:#f4ebf6}.day.selected{border:2px solid var(--violet);background:#f1e7f5;padding:7px 4px}.dow{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}.date{display:block;font-size:17px;font-weight:800;margin:4px auto 7px;border-radius:8px;width:29px}.today .date{background:var(--violet);color:#fff}.mini{font-size:10px;line-height:1.22;padding:4px;border-radius:6px;margin:3px 0;overflow-wrap:anywhere;background:#eae0ed;color:#634775}.mini.golden{background:#f5ead8;color:#805d2a}.other-count{font-size:10px;color:var(--muted)}.weekday{font-size:11px;font-weight:800;color:var(--violet);letter-spacing:.09em;margin:17px 0 8px;text-transform:uppercase}
+.task{display:flex;gap:10px;padding:11px 0;border-top:1px solid #eee8ef;align-items:flex-start}.task:first-child{border-top:0}.tick{width:21px;height:21px;flex-shrink:0;border:1.5px solid #b7a3bf;border-radius:7px;background:white;margin-top:1px;font-weight:bold;color:white}.tick.checked{background:var(--green);border-color:var(--green)}.task-info{flex:1;min-width:0}.task-title{font-weight:760;line-height:1.3}.task.done .task-title{text-decoration:line-through;color:#918795}.task-note{font-size:12px;color:var(--muted);margin-top:3px}.chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}.chip{border-radius:20px;padding:3px 7px;background:#f1eaf3;color:#6d5078;font-size:10px;font-weight:750}.chip.urgent{background:#fff0f2;color:#a94462}.chip.high{background:#fff4e2;color:#8c6428}.chip.normal{background:#e8f2ec;color:#3b7660}.chip.personal{background:#f2edf5;color:#79588d}.side-actions{display:flex;gap:4px}.iconbtn{border:0;background:transparent;color:var(--muted);padding:4px;border-radius:8px}.iconbtn:hover{background:#f3eef5}.empty{padding:17px;text-align:center;color:var(--muted);border:1px dashed #dfd2e3;border-radius:12px;font-size:12px}.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.toolbar input,.toolbar select{border:1px solid var(--border);border-radius:9px;padding:8px 10px;background:#fdfafd;min-width:0}.toolbar input{flex:1}.list{max-height:480px;overflow:auto}.urgentbox{background:#fffbf9;border:1px solid #f0e2dc;border-radius:12px;padding:11px;margin-bottom:8px}.urgentbox strong{font-size:13px}.urgentbox p{color:var(--muted);font-size:12px;margin:4px 0}.urgentbox button{margin-top:6px}
+textarea,.wide-input{width:100%;padding:11px;border:1px solid var(--border);border-radius:10px;background:#fdfbfe;color:var(--ink);resize:vertical}textarea{min-height:95px}.journal-label{font-size:12px;font-weight:800;color:var(--muted);display:block;margin:13px 0 5px}.muted{color:var(--muted);font-size:12px}.status{color:var(--green);font-size:11px;margin-top:8px}.footer{text-align:center;font-size:12px;color:#8a7f8d;margin-top:20px}
+.backdrop{position:fixed;inset:0;background:#2615299b;z-index:50;display:none;align-items:center;justify-content:center;padding:15px}.backdrop.show{display:flex}.modal{background:#fff;border-radius:20px;padding:22px;width:min(520px,100%);max-height:90vh;overflow:auto}.modal h2{font:normal 26px Georgia,serif;margin:0 0 13px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:5px}.field label{font-size:12px;font-weight:750;color:var(--muted)}.field input,.field select,.field textarea{padding:9px;border:1px solid var(--border);border-radius:9px;width:100%;background:#fdfbfe;color:var(--ink)}.span2{grid-column:span 2}.modal-actions{display:flex;justify-content:space-between;gap:8px;margin-top:15px}.modal-actions span{display:flex;gap:7px}
+@media(max-width:950px){.hero,.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}@media(max-width:600px){.shell{padding:13px 11px 40px}.welcome{padding:20px}.panel{padding:13px}.week{gap:3px}.day{padding:6px 3px;min-height:92px}.day.selected{padding:5px 2px}.mini{font-size:9px}.head h2{font-size:21px}.stat .value{font-size:27px}.fields{grid-template-columns:1fr}.span2{grid-column:auto}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="top">
+ <div class="brand"><span class="brand-icon">✦</span><span><span class="eyebrow">A little room for everything else</span><br><strong>Little Life Studio</strong></span></div>
+ <div class="actions"><button class="btn" id="undo">↶ Undo</button><button class="btn" id="backup">Export backup</button><button class="btn" id="import">Import backup</button><input type="file" id="file" accept=".json,application/json" hidden><button class="btn primary" id="add">+ New task</button></div>
+</header>
+<section class="hero">
+ <div class="welcome"><span class="eyebrow" style="color:#edd8f0">Life outside the lecture notes</span><h1>Make space for<br>the lovely things.</h1><p>Masquerade details, meaningful letters, everyday admin, and moments that are just for you. No medicine tasks here.</p></div>
+ <div class="sleep"><span class="eyebrow">Protect your energy</span><h2>Sleep is part of the plan.</h2><div class="times"><div><label for="wake">Wake-up goal</label><input id="wake" type="time" value="08:00"></div><div><label for="bed">Bedtime goal</label><input id="bed" type="time" value="23:45"></div></div><p class="smallnote">Your targets are reminders, not another scorecard. The evening belongs to winding down.</p></div>
+</section>
+<section class="stats"><div class="stat"><span class="caption">Completed tasks</span><strong id="stat-done" class="value">0</strong></div><div class="stat"><span class="caption">Remaining</span><strong id="stat-left" class="value">0</strong></div><div class="stat"><span class="caption">Urgent open</span><strong id="stat-urgent" class="value">0</strong></div><div class="stat"><span class="caption">Days until celebration</span><strong id="stat-party" class="value">0</strong></div></section>
+<div class="layout">
+ <main>
+  <section class="panel"><div class="head"><div><h2>Your week</h2><p class="hint">Tap a date to see its tasks. The calendar and task list save separately from your study planner.</p></div><div class="actions"><button class="btn small" id="prev">←</button><button class="btn small" id="current">This week</button><button class="btn small" id="next">→</button></div></div><p id="weeklabel" class="eyebrow" style="margin:0 0 12px"></p><div class="week" id="week"></div><div id="selectedtitle" class="weekday"></div><div id="daytasks"></div></section>
+  <section class="panel"><div class="head"><div><h2>Everything on your mind</h2><p class="hint">Edit, move, tick off, or add tasks whenever you need.</p></div><button class="btn primary small" id="add2">+ Add</button></div><div class="toolbar"><input type="search" placeholder="Find a task..." id="search"><select id="category"><option value="all">All categories</option><option value="Celebration">Celebration</option><option value="Admin">Admin</option><option value="Creative">Creative</option><option value="Wellbeing">Wellbeing</option><option value="Home">Home</option></select><select id="statusfilter"><option value="open">Still to do</option><option value="all">All tasks</option><option value="done">Completed</option></select></div><div id="alltasks" class="list"></div></section>
+ </main>
+ <aside>
+  <section class="panel"><div class="head"><div><h2>Handle first</h2><p class="hint">Things with deadlines, not everything at once.</p></div></div><div id="urgent"></div></section>
+  <section class="panel"><div class="head"><div><h2>Return gifts ✉</h2><p class="hint">One step at a time. Stain the paper before writing, and allow time to dry.</p></div></div><div id="letters"></div></section>
+  <section class="panel"><div class="head"><div><h2>Little moments</h2><p class="hint">Quotes, reflections and your own breathing room.</p></div></div><label class="journal-label" for="quotes">Quotes & words I want to keep</label><textarea id="quotes" placeholder="A line worth remembering…"></textarea><label class="journal-label" for="metime">What would make me feel cared for this week?</label><textarea id="metime" placeholder="Something small and entirely for me…"></textarea><label class="journal-label" for="daily">Notes for the selected day</label><textarea id="daily" placeholder="My thoughts, reminders, or a tiny win…"></textarea><div id="saved" class="status">Saved in this browser</div></section>
+  <section class="panel"><div class="head"><h2>Gentle boundaries</h2></div><p class="muted">✦ Your birthday weekend is protected.<br>✦ You don't need a 4 am productivity rescue.<br>✦ 8 am wake-up means a bedtime that actually allows rest.<br>✦ Small progress still counts.</p></section>
+ </aside>
+</div>
+<p class="footer">An independent personal planner. Your entries are saved to this browser only, not shared with your medical study planner or uploaded to GitHub. Export a backup to use a different device.</p>
+</div>
+<div id="backdrop" class="backdrop"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modaltitle"><h2 id="modaltitle">New life task</h2><div class="fields">
+ <div class="field span2"><label for="m-title">Task</label><input id="m-title" placeholder="Something you want to get done"></div>
+ <div class="field"><label for="m-date">Planned date</label><input id="m-date" type="date"></div>
+ <div class="field"><label for="m-deadline">Deadline (optional)</label><input id="m-deadline" type="date"></div>
+ <div class="field"><label for="m-category">Category</label><select id="m-category"><option>Celebration</option><option>Admin</option><option>Creative</option><option>Wellbeing</option><option>Home</option></select></div>
+ <div class="field"><label for="m-priority">Priority</label><select id="m-priority"><option value="urgent">Urgent</option><option value="high">High</option><option value="normal">Normal</option><option value="gentle">When I can</option></select></div>
+ <div class="field"><label for="m-minutes">Time estimate (minutes)</label><input id="m-minutes" type="number" min="5" step="5" value="20"></div>
+ <div class="field span2"><label for="m-notes">Notes / next action</label><textarea id="m-notes" rows="3" placeholder="Keep the next step specific"></textarea></div>
+ </div><div class="modal-actions"><button class="btn danger" id="remove">Delete</button><span><button class="btn" id="cancel">Cancel</button><button class="btn primary" id="save">Save task</button></span></div></div></div>
+<script>
+(function(){
+'use strict';
+var KEY='little-life-studio-v1',UNDO='little-life-studio-undo-v1';
+function task(id,title,date,category,priority,minutes,note,deadline,group){return {id:id,title:title,date:date,category:category,priority:priority,minutes:minutes,note:note,deadline:deadline||'',group:group||'',done:false};}
+var seed=[
+ task('mask','Order masquerade mask; check guaranteed delivery','2026-11-29','Celebration','urgent',15,'Must arrive by Friday 4 December. Check seller cut-off, actual delivery promise and tracking. If too late tonight, first thing Monday.','2026-12-04'),
+ task('train','Book train tickets','2026-11-30','Admin','urgent',25,'Check Thursday travel plans, prices and the return journey before purchasing.','2026-12-03'),
+ task('research','Research application: confirm deadline & decide','2026-11-30','Admin','urgent',20,'Find the actual deadline and requirements. Decide whether a focused application slot is realistic or whether to defer deliberately. Do not quietly ignore it.','2026-12-01'),
+ task('dance-text','Message the girls to arrange one dance run-through','2026-11-30','Celebration','high',10,'Confirm one workable rehearsal time before Friday.','2026-12-03'),
+ task('gift-plan','List return-gift recipients and letter supplies','2026-11-30','Celebration','high',20,'Count letters; gather paper, envelopes, tea/coffee, drying surfaces, pens and packaging.','2026-12-02','letters'),
+ task('letters-ideas','Write short personal notes / key memories','2026-12-01','Creative','normal',25,'Draft 1–2 personal lines per recipient. Optional if placement or dinner runs late.','2026-12-04','letters'),
+ task('speech-notes','Collect ideas and memories for speech','2026-12-01','Celebration','high',15,'Three memories, one thank-you, one heartfelt closing.','2026-12-04'),
+ task('coffee-test','Test coffee staining on spare paper','2026-12-02','Creative','high',15,'Use cold or cooled coffee. Check paper thickness and drying. No flames.','2026-12-03','letters'),
+ task('coffee-batch','Coffee-stain gift paper and dry it','2026-12-02','Creative','high',40,'Do the main batch, lay flat to dry completely overnight. Stain before writing so ink does not run.','2026-12-03','letters'),
+ task('speech-draft','Draft and time the speech','2026-12-02','Celebration','high',30,'Aim for a short heartfelt speech rather than perfect prose.','2026-12-04'),
+ task('dance-rehearsal','One dance run-through with the girls','2026-12-03','Celebration','high',40,'Tentative. Change date after everyone confirms; one full run-through plus the trickiest transition.','2026-12-04'),
+ task('letters-write','Handwrite personal return-gift letters','2026-12-03','Creative','high',60,'Split into batches if needed; use fully dry stained paper.','2026-12-04','letters'),
+ task('letters-wrap','Finish, envelope and pack return gifts','2026-12-04','Celebration','urgent',60,'Final letter batch, check names, envelopes, packaging and gift count.','2026-12-04','letters'),
+ task('speech-practice','Rehearse the speech aloud once','2026-12-04','Celebration','high',15,'Time it and keep a small cue card.','2026-12-04'),
+ task('mask-check','Check mask arrival and make a backup plan','2026-12-04','Celebration','urgent',10,'Make sure the ordered mask has actually arrived.','2026-12-04'),
+ task('party','Birthday celebration: be present','2026-12-05','Wellbeing','gentle',0,'No compulsory study or administration today.'),
+ task('friends','Time with friends; no compulsory errands','2026-12-06','Wellbeing','gentle',0,'Take the day gently.'),
+ task('mealprep','Simple meal prep for the coming week','2026-12-07','Home','normal',45,'Keep it easy: one protein, one carbohydrate, vegetables and grab-and-go snacks.'),
+ task('me-time','Journal, collect quotes and enjoy some me-time','2026-12-07','Wellbeing','normal',25,'Write freely without turning reflection into another obligation.')
+];
+function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function today(){return iso(new Date());}
+function fromIso(d){var a=d.split('-').map(Number);return new Date(a[0],a[1]-1,a[2],12);}
+function plus(d,n){var x=fromIso(d);x.setDate(x.getDate()+n);return iso(x);}
+function monday(d){var x=fromIso(d);x.setDate(x.getDate()-(x.getDay()+6)%7);return iso(x);}
+function pretty(d,weekday){if(!d)return '';return fromIso(d).toLocaleDateString('en-GB',{weekday:weekday?'short':undefined,day:'numeric',month:'short'});}
+function escapeHtml(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function q(id){return document.getElementById(id);}
+function fresh(){return {tasks:seed.map(function(t){return Object.assign({},t);}),wake:'08:00',bed:'23:45',quotes:'',metime:'',daily:{}};}
+function load(){try{var x=JSON.parse(localStorage.getItem(KEY)||'null');return x&&Array.isArray(x.tasks)?Object.assign(fresh(),x):fresh();}catch(e){return fresh();}}
+var state=load(),chosen=(today()==='2026-11-29'?'2026-11-30':today()),week=monday(chosen),editing=null;
+function persist(undo){try{if(undo)localStorage.setItem(UNDO,JSON.stringify(state));}catch(e){} }
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));q('saved').textContent='Saved on this device · '+new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});}catch(e){q('saved').textContent='Browser storage unavailable. Please export a backup.';}render();}
+function saveJournal(){state.quotes=q('quotes').value;state.metime=q('metime').value;state.daily[chosen]=q('daily').value;try{localStorage.setItem(KEY,JSON.stringify(state));q('saved').textContent='Autosaved on this device';}catch(e){q('saved').textContent='Storage unavailable: export a backup.';}}
+function sortTasks(a,b){var rank={urgent:0,high:1,normal:2,gentle:3};return Number(a.done)-Number(b.done)||a.date.localeCompare(b.date)||rank[a.priority]-rank[b.priority]||a.title.localeCompare(b.title);}
+function meta(t){var words={urgent:'Urgent',high:'High priority',normal:'Planned',gentle:'Gentle'};return '<span class="chip '+t.priority+'">'+words[t.priority]+'</span><span class="chip">'+escapeHtml(t.category)+'</span>'+(t.minutes?'<span class="chip">'+t.minutes+' min</span>':'')+(t.deadline?'<span class="chip">Due '+pretty(t.deadline)+'</span>':'');}
+function taskRow(t){return '<div class="task '+(t.done?'done':'')+'"><button class="tick '+(t.done?'checked':'')+'" data-toggle="'+escapeHtml(t.id)+'" aria-label="'+(t.done?'Mark incomplete':'Mark complete')+'">'+(t.done?'✓':'')+'</button><div class="task-info"><div class="task-title">'+escapeHtml(t.title)+'</div>'+(t.note?'<div class="task-note">'+escapeHtml(t.note)+'</div>':'')+'<div class="chips">'+meta(t)+'</div></div><div class="side-actions"><button class="iconbtn" data-edit="'+escapeHtml(t.id)+'" title="Edit task" aria-label="Edit '+escapeHtml(t.title)+'">✎</button></div></div>';}
+function render(){
+ var done=state.tasks.filter(function(t){return t.done;}).length;
+ q('stat-done').textContent=done;q('stat-left').textContent=state.tasks.length-done;q('stat-urgent').textContent=state.tasks.filter(function(t){return !t.done&&t.priority==='urgent';}).length;
+ var days=Math.ceil((fromIso('2026-12-05')-fromIso(today()))/86400000);q('stat-party').textContent=Math.max(days,0);
+ q('wake').value=state.wake;q('bed').value=state.bed;
+ q('weeklabel').textContent=pretty(week)+' – '+pretty(plus(week,6));
+ var calendar='';
+ for(var i=0;i<7;i++){var d=plus(week,i),items=state.tasks.filter(function(t){return t.date===d&&!t.done;}).sort(sortTasks);
+ calendar+='<button class="day '+(d===chosen?'selected ':'')+(d===today()?'today':'')+'" data-day="'+d+'"><span class="dow">'+['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][i]+'</span><span class="date">'+fromIso(d).getDate()+'</span>'+items.slice(0,2).map(function(t){return '<div class="mini '+(t.category==='Celebration'?'golden':'')+'">'+escapeHtml(t.title)+'</div>';}).join('')+(items.length>2?'<div class="other-count">+'+(items.length-2)+' more</div>':'')+'</button>';
+ }q('week').innerHTML=calendar;
+ q('selectedtitle').textContent=fromIso(chosen).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+ var selectedTasks=state.tasks.filter(function(t){return t.date===chosen;}).sort(sortTasks);
+ q('daytasks').innerHTML=selectedTasks.length?selectedTasks.map(taskRow).join(''):'<div class="empty">Nothing scheduled. You can keep this day free or add something gentle.</div>';
+ var search=q('search').value.trim().toLowerCase(),filter=q('category').value,st=q('statusfilter').value;
+ var tasks=state.tasks.filter(function(t){return (filter==='all'||t.category===filter)&&(st==='all'||(st==='done'?t.done:!t.done))&&(!search||(t.title+' '+t.note).toLowerCase().includes(search));}).sort(sortTasks);
+ q('alltasks').innerHTML=tasks.length?tasks.map(taskRow).join(''):'<div class="empty">No tasks match this view.</div>';
+ var urgent=state.tasks.filter(function(t){return !t.done&&(t.priority==='urgent'||(t.deadline&&t.deadline<=plus(today(),3)));}).sort(function(a,b){return (a.deadline||a.date).localeCompare(b.deadline||b.date);}).slice(0,6);
+ q('urgent').innerHTML=urgent.length?urgent.map(function(t){return '<div class="urgentbox"><strong>'+escapeHtml(t.title)+'</strong><p>'+escapeHtml(t.note||'')+'</p><span class="chip urgent">'+(t.deadline?'Deadline '+pretty(t.deadline):'Priority now')+'</span> <button class="btn small" data-edit="'+escapeHtml(t.id)+'">Edit / move</button></div>';}).join(''):'<div class="empty">No urgent tasks open. Enjoy the breathing room.</div>';
+ var letters=state.tasks.filter(function(t){return t.group==='letters';}),lettersDone=letters.filter(function(t){return t.done;}).length;
+ q('letters').innerHTML='<p class="muted">'+lettersDone+' of '+letters.length+' gift stages finished</p><div style="height:8px;border-radius:30px;background:#f3edf4;overflow:hidden;margin-bottom:9px"><div style="width:'+(letters.length?100*lettersDone/letters.length:0)+'%;background:#a57eaa;height:100%"></div></div>'+letters.sort(sortTasks).map(function(t){return '<div class="task '+(t.done?'done':'')+'"><button class="tick '+(t.done?'checked':'')+'" data-toggle="'+escapeHtml(t.id)+'">'+(t.done?'✓':'')+'</button><div class="task-info"><div class="task-title">'+escapeHtml(t.title)+'</div><div class="task-note">'+pretty(t.date)+'</div></div></div>';}).join('');
+ q('daily').value=state.daily[chosen]||'';
+}
+function openModal(id){editing=id||null;var t=state.tasks.find(function(t){return t.id===editing;})||task('','',chosen,'Celebration','normal',20,'','','');q('modaltitle').textContent=editing?'Edit life task':'Add a life task';q('m-title').value=t.title;q('m-date').value=t.date;q('m-deadline').value=t.deadline||'';q('m-category').value=t.category;q('m-priority').value=t.priority;q('m-minutes').value=t.minutes;q('m-notes').value=t.note;q('remove').style.visibility=editing?'visible':'hidden';q('backdrop').classList.add('show');q('m-title').focus();}
+function closeModal(){q('backdrop').classList.remove('show');editing=null;}
+function act(e){var el=e.target.closest('[data-toggle],[data-edit],[data-day]');if(!el)return;if(el.dataset.day){chosen=el.dataset.day;render();return;}if(el.dataset.edit){openModal(el.dataset.edit);return;}if(el.dataset.toggle){var t=state.tasks.find(function(t){return t.id===el.dataset.toggle;});if(!t)return;persist(true);t.done=!t.done;save();}}
+document.addEventListener('click',act);
+q('prev').onclick=function(){week=plus(week,-7);chosen=week;render();};
+q('next').onclick=function(){week=plus(week,7);chosen=week;render();};
+q('current').onclick=function(){chosen=today();week=monday(chosen);render();};
+q('add').onclick=q('add2').onclick=function(){openModal();};
+q('cancel').onclick=closeModal;
+q('backdrop').addEventListener('click',function(e){if(e.target===q('backdrop'))closeModal();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal();});
+q('save').onclick=function(){var name=q('m-title').value.trim();if(!name){q('m-title').focus();return;}persist(true);var t=editing?state.tasks.find(function(t){return t.id===editing;}):null;if(!t){t=task('life-'+Date.now()+'-'+Math.floor(Math.random()*10000),'',chosen,'Admin','normal',20,'');state.tasks.push(t);}t.title=name;t.date=q('m-date').value||chosen;t.deadline=q('m-deadline').value||'';t.category=q('m-category').value;t.priority=q('m-priority').value;t.minutes=Math.max(0,Number(q('m-minutes').value)||0);t.note=q('m-notes').value.trim();closeModal();save();};
+q('remove').onclick=function(){if(!editing)return;if(!confirm('Delete this task? You can use Undo afterward.'))return;persist(true);state.tasks=state.tasks.filter(function(t){return t.id!==editing;});closeModal();save();};
+q('search').oninput=q('category').onchange=q('statusfilter').onchange=render;
+q('quotes').value=state.quotes||'';q('metime').value=state.metime||'';
+q('quotes').oninput=q('metime').oninput=q('daily').oninput=saveJournal;
+q('wake').onchange=function(){persist(true);state.wake=this.value;save();};
+q('bed').onchange=function(){persist(true);state.bed=this.value;save();};
+q('undo').onclick=function(){try{var p=localStorage.getItem(UNDO);if(!p){alert('No earlier task change to undo.');return;}var cur=JSON.stringify(state);state=JSON.parse(p);localStorage.setItem(UNDO,cur);q('quotes').value=state.quotes||'';q('metime').value=state.metime||'';save();}catch(e){alert('Undo is unavailable.');}};
+q('backup').onclick=function(){var blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='little-life-studio-backup.json';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u);},1000);};
+q('import').onclick=function(){q('file').click();};
+q('file').onchange=function(e){var file=e.target.files[0];if(!file)return;var reader=new FileReader();reader.onload=function(){try{var obj=JSON.parse(reader.result);if(!Array.isArray(obj.tasks))throw Error('Invalid');if(!confirm('Replace the planner with the imported backup?'))return;persist(true);state=Object.assign(fresh(),obj);q('quotes').value=state.quotes||'';q('metime').value=state.metime||'';save();}catch(err){alert('This is not a valid life planner backup.');}};reader.readAsText(file);q('file').value='';};
+window.addEventListener('storage',function(e){if(e.key===KEY&&e.newValue){state=load();q('quotes').value=state.quotes||'';q('metime').value=state.metime||'';render();}});
+render();
+})();
+</script>
+</body></html>
