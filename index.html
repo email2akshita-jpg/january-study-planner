@@ -615,7 +615,28 @@ function saveModalTask(){let title=$('#mTitle').value.trim(),date=$('#mDate').va
 function findNextFree(start){let d=start;for(let i=0;i<90&&d<EXAM;i++){if(!isBlocked(d)&&!isChristmas(d)){let count=allTasks().filter(t=>t.date===d&&!taskComplete(t)).length;if(count<2)return d;}d=dateAdd(d,1);}return null;}
 function moveTask(id,date){let t=allTasks().find(x=>x.id===id);if(!t)return;if(!date||date>=EXAM){toast('Keep study sessions before assessment week (11 January).');return;}if(isBlocked(date)){toast('That date is protected. Choose another day.');return;}state.taskDates[id]=date;if(t.kind==='custom'){let c=state.customTasks.find(x=>x.id===id);if(c)c.date=date;}save();toast(`Moved to ${pretty(date)}.`);}
 function rescheduleMissed(){let missed=overdueTasks().sort((a,b)=>a.date.localeCompare(b.date));let cursor=dateAdd(isoToday(),1),moved=0;missed.forEach(t=>{let d=findNextFree(cursor);if(!d)return;state.taskDates[t.id]=d;if(t.kind==='custom'){let c=state.customTasks.find(x=>x.id===t.id);if(c)c.date=d;}cursor=d;moved++;});save();toast(`${moved} session(s) rescheduled${moved<missed.length?`; ${missed.length-moved} still need a manual decision before 11 January`:''}.`);}
-function makeIcs(){let entries=allTasks().filter(t=>!taskComplete(t)).map(t=>({date:t.date,title:t.title,minutes:t.minutes||60}));let start='20261111',end='20270111';let cursor='2026-11-11',daily=[];while(cursor<'2027-01-11'){daily.push({date:cursor,title:'Spranki review · start of day',minutes:20});cursor=dateAdd(cursor,1);}entries=daily.concat(entries);let lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Study Planner//Homeostasis//EN','CALSCALE:GREGORIAN'];entries.forEach((e,i)=>{let date=e.date.replaceAll('-','');let next=dateAdd(e.date,1).replaceAll('-','');lines.push('BEGIN:VEVENT',`UID:${date}-${i}@homeostasis-planner`,`DTSTART;VALUE=DATE:${date}`,`DTEND;VALUE=DATE:${next}`,`SUMMARY:${e.title.replace(/[,;\\]/g,' ')}`,`DESCRIPTION:${e.minutes} minute study block. Times are intentionally left open for you to arrange.`, 'END:VEVENT');});lines.push('END:VCALENDAR');download(new Blob([lines.join('\r\n')],{type:'text/calendar'}),'homeostasis-study-plan.ics');}
+function icsText(s){return String(s||'').replace(/\\/g,'\\\\').replace(/\r?\n/g,'\\n').replace(/,/g,'\\,').replace(/;/g,'\\;')}
+function makeIcs(){
+ const current=isoToday();
+ const entries=allTasks().filter(t=>!taskComplete(t)&&t.date>=current&&t.kind!=='custom')
+   .map(t=>({id:t.id,date:t.date,title:t.title,minutes:t.minutes||60,note:t.note||''}));
+ for(let cursor=current;cursor<'2027-01-11';cursor=dateAdd(cursor,1)){
+   entries.push({id:'spranki-'+cursor,date:cursor,title:'Spranki review · start of day',minutes:20,note:'Adjust to 10–20 minutes depending on workload.'});
+ }
+ entries.sort((a,b)=>a.date.localeCompare(b.date)||a.title.localeCompare(b.title));
+ const stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
+ const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Study Planner//Homeostasis//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH'];
+ for(const e of entries){
+   const d=e.date.replaceAll('-',''),next=dateAdd(e.date,1).replaceAll('-','');
+   lines.push('BEGIN:VEVENT','UID:'+icsText(e.id)+'@homeostasis-planner','DTSTAMP:'+stamp,
+     'DTSTART;VALUE=DATE:'+d,'DTEND;VALUE=DATE:'+next,
+     'SUMMARY:'+icsText(e.title),
+     'DESCRIPTION:'+icsText(e.minutes+' minute flexible study block. '+(e.note||'')),
+     'END:VEVENT');
+ }
+ lines.push('END:VCALENDAR');
+ download(new Blob([lines.join('\r\n')],{type:'text/calendar'}),'homeostasis-study-plan.ics');
+}
 function download(blob,name){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();URL.revokeObjectURL(a.href)}
 function generalPrompt(){return `I am a third-year UK medical student preparing for January assessments. Teach my topic using my colour-coded learning outcomes. GREEN: full pathophysiology with a patient-friendly explanation, aetiology/risk, prevention, typical and atypical presentation, investigations/severity, initial and ongoing management, comorbidity-aware decisions, prognosis and long-term risk reduction. ORANGE: basic pathophysiology, causes/risk, typical/some atypical presentation, initial and gold-standard investigation, management principles and prognosis. RED: typical presentation vs common mimics, key diagnostic investigations, referral route and urgency. Link presentation → pathophysiology → investigations → management. Use UK guidance, flag exam traps, compare similar diagnoses, and do not invent citations. Teach one section at a time, then give exactly 5 difficult A–E UKMLA-style SBAs and up to 3 SAQs. Wait for my answers before marking; explain the correct answer and each distractor.`}
 function exportBackup(){download(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),'homeostasis-planner-backup.json')}
