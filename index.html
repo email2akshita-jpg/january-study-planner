@@ -188,7 +188,7 @@ const WEEK_RECOVERY_DATES={"h-ckd-1129":"2026-11-30","h-acute-liver-failure-1129
 const EXAM_RESCUE_DATES={"h-diabetes-1202":"2026-12-07","h-dka-1203":"2026-12-08","h-hhs-1203":"2026-12-09","h-hypoglycaemia-1202":"2026-12-09","h-uti-1130":"2026-12-10","h-gi-emergency-1124":"2026-12-11","h-urology-1201":"2026-12-12","h-incontinence-1130":"2026-12-12","h-thyroid-1207":"2026-12-13","h-malabsorption-b12-1125":"2026-12-13","h-haem-1208":"2026-12-14","h-diabetes-complications-1202":"2026-12-14","h-adrenal-1207":"2026-12-15","h-pituitary-di-1207":"2026-12-15","h-dehydration-nephrotic-1129":"2026-12-16","h-appendicitis-1123":"2026-12-16","h-infective-1125":"2026-12-17","h-postop-1126":"2026-12-17","h-haem-red-a-1128":"2026-12-18","h-ed-1201":"2026-12-18","h-haem-red-b-1201":"2026-12-19","h-gi-finish-1128":"2026-12-19","symptom-renal-1130":"2026-12-20","symptoms-gi-haem-1208":"2026-12-20","symptoms-endocrine-1208":"2026-12-20","h-final-audit-1208":"2026-12-20"};
 const EXAM_RESCUE_REVIEW_DATES={"Inflammatory bowel disease":"2026-12-08","Chronic kidney disease":"2026-12-08","Hernias":"2026-12-09","Hiatus hernia":"2026-12-09","Hepatitis":"2026-12-10","Alcoholic hepatitis":"2026-12-10","Liver failure":"2026-12-10","Constipation":"2026-12-11","Irritable bowel syndrome":"2026-12-11","Diverticular disease":"2026-12-11","Acute pancreatitis":"2026-12-12","Gallstones and biliary colic":"2026-12-12","Cholecystitis":"2026-12-12","Gastro-oesophageal reflux disease":"2026-12-13","Peptic ulcer disease and gastritis":"2026-12-13","Coeliac disease":"2026-12-14","Peritonitis":"2026-12-14","Gastrointestinal perforation":"2026-12-14","Ascites":"2026-12-15","Cirrhosis":"2026-12-15","MASLD":"2026-12-15","Acute kidney injury":"2026-12-16","Intestinal ischaemia":"2026-12-16"};
 const GP_RECOVERY_MINUTES={"gp0":30,"gp1":50,"gp2":50,"gp3":45,"gp4":50,"gp5":45,"gp6":45,"gp7":45,"gp8":50,"gp9":45,"gp10":45,"gp11":45,"gp12":45,"gp13":45,"gp14":60};
-const GP_RECOVERY_ROLLOUT={"gp0":"2026-12-20","gp1":"2026-12-21","gp2":"2026-12-22","gp3":"2026-12-23","gp4":"2026-12-27","gp5":"2026-12-28","gp6":"2026-12-29","gp7":"2026-12-30","gp8":"2027-01-02","gp9":"2027-01-03","gp10":"2027-01-04","gp11":"2027-01-05","gp12":"2027-01-06","gp13":"2027-01-07","gp14":"2027-01-08"};
+const GP_RECOVERY_ROLLOUT={"gp0":"2026-12-20","gp1":"2026-12-21","gp2":"2026-12-22","gp3":"2026-12-23","gp4":"2026-12-27","gp5":"2026-12-28","gp6":"2026-12-29","gp7":"2026-12-30","gp8":"2027-01-02","gp9":"2027-01-03","gp10":"2026-12-31","gp11":"2027-01-03","gp12":"2027-01-06","gp13":"2027-01-07","gp14":"2027-01-08"};
 const EXAM_RESCUE_PRACTICE=[
 {"id":"rescue-practice-0","date":"2026-12-07","title":"OSCE start: one history and explanation","kind":"practice","category":"OSCE · 20 min","minutes":20,"topics":[],"note":"Do one 8-minute focused history and one explanation. Time yourself, record just two improvements."},
 {"id":"rescue-practice-1","date":"2026-12-09","title":"OSCE: abdominal examination practice","kind":"practice","category":"OSCE · 25 min","minutes":25,"topics":[],"note":"Run through the exam out loud and practise presenting findings."},
@@ -462,7 +462,7 @@ function migrateWeeklyRecovery(){
  try{localStorage.setItem(stateKey,JSON.stringify(state))}catch(e){}
 }
 function migrateExamRescue(){
- if(state.examRescueVersion===1)return;
+ if(state.examRescueVersion===2)return;
  // Move unfinished default/missed sessions only; preserve completed records and user-chosen future dates.
  Object.entries(EXAM_RESCUE_DATES).forEach(([id,newDate])=>{
    const t=allTasks().find(x=>x.id===id);
@@ -482,9 +482,9 @@ function migrateExamRescue(){
    const id='gp'+i, next=GP_RECOVERY_ROLLOUT[id];
    if(!next||state.taskDone[id])return;
    const chosen=state.taskDates[id];
-   if(!chosen||chosen===d.date||chosen<='2026-12-20')state.taskDates[id]=next;
+   if(!chosen||chosen===d.date||chosen<='2026-12-20'||(id==='gp10'&&chosen==='2027-01-04')||(id==='gp11'&&chosen==='2027-01-05'))state.taskDates[id]=next;
  });
- state.examRescueVersion=1;
+ state.examRescueVersion=2;
  try{localStorage.setItem(stateKey,JSON.stringify(state))}catch(e){}
 }
 function initialiseReviews(){
