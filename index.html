@@ -492,7 +492,7 @@ function migrateExamRescue(){
  try{localStorage.setItem(stateKey,JSON.stringify(state))}catch(e){}
 }
 function migrateFreeWindow(){
- if(state.freeWindowVersion===1)return;
+ if(state.freeWindowVersion===2)return;
  Object.entries(FREE_WINDOW_DATES).forEach(([id,next])=>{
   const t=allTasks().find(x=>x.id===id);
   if(!t||taskComplete(t))return;
@@ -502,11 +502,19 @@ function migrateFreeWindow(){
  });
  const card=state.taskDates['rescue-practice-7'];
  if(!state.taskDone['rescue-practice-7']&&(!card||card==='2026-12-12'))state.taskDates['rescue-practice-7']='2026-12-09';
+ // Protect the due queue even for devices that already ran an earlier migration.
+ // Keep the original due date and completed recall history, never mark a review as passed.
+ Object.entries(EXAM_RESCUE_REVIEW_DATES).forEach(([name,newDate])=>{
+  const p=state.reviewPlans?.[name];
+  if(!p||p.due>'2026-12-07')return;
+  p.originalCatchupDue=p.originalCatchupDue||p.due;
+  p.due=newDate;
+ });
  for(const name of ['Inflammatory bowel disease','Chronic kidney disease']){
   const p=state.reviewPlans?.[name];
   if(p&&p.due<='2026-12-08'){p.originalCatchupDue=p.originalCatchupDue||p.due;p.due='2026-12-07';}
  }
- state.freeWindowVersion=1;
+ state.freeWindowVersion=2;
  try{localStorage.setItem(stateKey,JSON.stringify(state))}catch(e){}
 }
 function initialiseReviews(){
@@ -649,7 +657,7 @@ function progressSnapshot(){
 }
 function shareProgress(){const report=progressSnapshot();const text='JANUARY ASSESSMENT STUDY PLANNER · PROGRESS SNAPSHOT\nCopy/paste this into ChatGPT for a progress audit.\n\n'+JSON.stringify(report,null,2);if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(()=>toast('Progress copied. Paste it into our chat for a full audit.')).catch(()=>{download(new Blob([text],{type:'text/plain'}),'homeostasis-progress-for-chatgpt.txt');toast('Downloaded progress snapshot. Upload it here.');});}else{download(new Blob([text],{type:'text/plain'}),'homeostasis-progress-for-chatgpt.txt');toast('Downloaded progress snapshot. Upload it here.');}}
 
-function restoreBackup(file){let reader=new FileReader();reader.onload=()=>{try{let obj=JSON.parse(reader.result);state={...freshState(),...obj};save();toast('Backup restored.');}catch(e){toast('That backup file could not be read.');}};reader.readAsText(file)}
+function restoreBackup(file){let reader=new FileReader();reader.onload=()=>{try{let obj=JSON.parse(reader.result);state={...freshState(),...obj};migrateKnownOverdueSessions();migrateCompletedLiverTopics();initialiseReviews();migrateWeeklyRecovery();migrateExamRescue();migrateFreeWindow();save();toast('Backup restored and current dates applied.');}catch(e){toast('That backup file could not be read.');}};reader.readAsText(file)}
 function addDragEvents(){ $$('#calendarGrid .mini-task').forEach(el=>{el.addEventListener('dragstart',e=>{e.dataTransfer.setData('text/plain',el.dataset.dragTask);});});$$('#calendarGrid .day').forEach(el=>{el.addEventListener('dragover',e=>{e.preventDefault();el.classList.add('drop')});el.addEventListener('dragleave',()=>el.classList.remove('drop'));el.addEventListener('drop',e=>{e.preventDefault();el.classList.remove('drop');moveTask(e.dataTransfer.getData('text/plain'),el.dataset.date);});});}
 
 document.addEventListener('click',e=>{let spr=e.target.closest('[data-spranki-date]');if(spr){let d=spr.dataset.sprankiDate;state.spranki[d]=!state.spranki[d];save();return;}let b=e.target.closest('[data-action]');if(!b)return;let a=b.dataset.action,id=b.dataset.id;if(a==='toggle-task'){let t=allTasks().find(x=>x.id===id);if(!t)return;if(taskComplete(t)){if(!state.taskDone[id]&&t.kind==='home'){toast('These topics were individually marked complete. To change one, use the syllabus checklist.');return;}delete state.taskDone[id];(t.topics||[]).forEach(x=>delete state.topicDone[x[0]]);save();}else markTaskDone(id);}if(a==='topic')markTopic(id);if(a==='review-grade')markReview(id,b.dataset.grade);if(a==='spranki'){state.spranki[id]=!state.spranki[id];save();}if(a==='edit-task'){let t=allTasks().find(x=>x.id===id);if(t)openModal(t);}if(a==='prompt'){let t=allTasks().find(x=>x.id===id);if(t)navigator.clipboard.writeText(taskPrompt(t)).then(()=>toast('Study prompt copied.')).catch(()=>toast('Clipboard unavailable in this browser.'));}if(a==='move-today'){let t=allTasks().find(x=>x.id===id);if(t){let d=findNextFree(isoToday());moveTask(id,d);}}if(a==='delete-task'){state.customTasks=state.customTasks.filter(x=>x.id!==id);delete state.taskDates[id];delete state.taskDone[id];save();}if(a==='gp-tab'){gpTab=Number(id);renderGp();}});
